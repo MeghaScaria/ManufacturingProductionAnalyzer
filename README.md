@@ -49,3 +49,16 @@ ManufacturingProductionAnalyzer/
 │   └── Menu.cs
 │
 └── Program.cs
+```
+
+## 🐳 Docker
+
+This application can also be built and run as a Docker container.
+
+### Build the Docker image
+
+docker build -t manufacturing-production-analyzer .
+
+### Run the container
+
+docker run -it manufacturing-production-analyzer
