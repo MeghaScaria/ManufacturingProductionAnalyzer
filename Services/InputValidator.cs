@@ -1,10 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace ManufacturingProductionAnalyzer.Services
+﻿public class InputValidator
 {
-    internal class InputValidator
+    public bool ValidateNumberOfShifts(int numberOfShifts)
     {
+        return numberOfShifts > 0;
+    }
+
+    public bool ValidateUnitsProduced(int units)
+    {
+        return units >= 0;
     }
 }
