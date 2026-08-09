@@ -1,10 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace ManufacturingProductionAnalyzer.Models
+﻿public class ProductionSummary
 {
-    internal class ProductionSummary
-    {
-    }
+    public int TotalProduction { get; set; }
+    public double AverageProduction { get; set; }
+    public int HighestProduction { get; set; }
+    public int LowestProduction { get; set; }
+    public int HighestProductionShift { get; set; }
 }
