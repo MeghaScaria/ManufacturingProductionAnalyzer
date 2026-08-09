@@ -1,10 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace ManufacturingProductionAnalyzer.Models
+﻿public class ProductionData
 {
-    internal class ProductionData
-    {
-    }
+    public string ProductionLine { get; set; } = "";
+    public int NumberOfShifts { get; set; }
+    public List<int> UnitsProduced { get; set; } = new List<int>();
 }
