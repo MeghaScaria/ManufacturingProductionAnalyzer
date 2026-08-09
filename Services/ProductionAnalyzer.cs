@@ -35,18 +35,13 @@
         summary.HighestProduction = highest;
         summary.LowestProduction = lowest;
 
-        int highestShift = 1;
-
         for (int i = 0; i < productionData.UnitsProduced.Count; i++)
         {
             if (productionData.UnitsProduced[i] == highest)
             {
-                highestShift = i + 1;
-                break;
+                summary.HighestProductionShifts.Add(i + 1);
             }
         }
-
-        summary.HighestProductionShift = highestShift;
 
         return summary;
     }

@@ -5,7 +5,7 @@ public class Program
     public static void Main(string[] args)
     {
         Menu menu = new Menu();
-        InputValidator validator = new InputValidator();
+        InputHandler inputHandler = new InputHandler();
         ProductionAnalyzer analyzer = new ProductionAnalyzer();
 
         ProductionData? productionData = null;
@@ -31,7 +31,6 @@ public class Program
 
             switch (choice)
             {
-               
                 case 1:
 
                     Console.Clear();
@@ -42,71 +41,26 @@ public class Program
 
                     productionData = new ProductionData();
 
-                    // Production Line Name
-                    while (true)
-                    {
-                        Console.Write("Enter Production Line Name: ");
+                    productionData.ProductionLine =
+                        inputHandler.GetProductionLineName();
 
-                        string lineName = Console.ReadLine() ?? "";
+                    productionData.NumberOfShifts =
+                        inputHandler.GetNumberOfShifts();
 
-                        if (!string.IsNullOrWhiteSpace(lineName))
-                        {
-                            productionData.ProductionLine = lineName;
-                            break;
-                        }
-
-                        Console.WriteLine("Production Line Name cannot be empty.\n");
-                    }
-
-                    // Number of Shifts
-                    while (true)
-                    {
-                        Console.Write("Enter Number of Shifts: ");
-
-                        if (!int.TryParse(Console.ReadLine(), out int numberOfShifts))
-                        {
-                            Console.WriteLine("Please enter a valid number.\n");
-                            continue;
-                        }
-
-                        if (!validator.ValidateNumberOfShifts(numberOfShifts))
-                        {
-                            Console.WriteLine("Number of shifts must be greater than zero.\n");
-                            continue;
-                        }
-
-                        productionData.NumberOfShifts = numberOfShifts;
-                        break;
-                    }
-
-                    // Units Produced for Each Shift
                     for (int i = 0; i < productionData.NumberOfShifts; i++)
                     {
-                        while (true)
-                        {
-                            Console.Write($"Enter Units Produced for Shift {i + 1}: ");
+                        int units =
+                            inputHandler.GetUnitsProduced(i + 1);
 
-                            if (!int.TryParse(Console.ReadLine(), out int units))
-                            {
-                                Console.WriteLine("Please enter a valid number.\n");
-                                continue;
-                            }
-
-                            if (!validator.ValidateUnitsProduced(units))
-                            {
-                                Console.WriteLine("Units produced cannot be negative.\n");
-                                continue;
-                            }
-
-                            productionData.UnitsProduced.Add(units);
-                            break;
-                        }
+                        productionData.UnitsProduced.Add(units);
                     }
 
-                    summary = analyzer.AnalyzeProduction(productionData);
+                    summary =
+                        analyzer.AnalyzeProduction(productionData);
 
                     Console.WriteLine("\nProduction data entered successfully.");
-                    Console.WriteLine("Press any key to continue...");
+
+                    Console.WriteLine("\nPress any key to continue...");
                     Console.ReadKey();
 
                     break;
@@ -126,22 +80,22 @@ public class Program
                         Console.WriteLine("============================================\n");
 
                         Console.WriteLine(
-                            $"Production Line       : {productionData.ProductionLine}");
+                            $"Production Line          : {productionData.ProductionLine}");
 
                         Console.WriteLine(
-                            $"Total Production      : {summary.TotalProduction}");
+                            $"Total Production         : {summary.TotalProduction}");
 
                         Console.WriteLine(
-                            $"Average Production    : {summary.AverageProduction:F2}");
+                            $"Average Production       : {summary.AverageProduction:F2}");
 
                         Console.WriteLine(
-                            $"Highest Production    : {summary.HighestProduction}");
+                            $"Highest Production       : {summary.HighestProduction}");
 
                         Console.WriteLine(
-                            $"Lowest Production     : {summary.LowestProduction}");
+                            $"Lowest Production        : {summary.LowestProduction}");
 
                         Console.WriteLine(
-                            $"Highest Production Shift : {summary.HighestProductionShift}");
+                            $"Highest Production Shift : {string.Join(", ", summary.HighestProductionShifts)}");
 
                         Console.WriteLine("\n============================================");
                     }
@@ -165,6 +119,7 @@ public class Program
 
                     break;
 
+
                 case 4:
 
                     Console.Clear();
@@ -176,6 +131,7 @@ public class Program
                     running = false;
 
                     break;
+
 
                 default:
 
